@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 
 final class DetachedMenuItemTest extends TestCase
 {
-    public function testCreateGeneratesUuidAndAssignsBasicFields(): void
+    public function testCreateSetsUuidAndFields(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
 
@@ -67,7 +67,7 @@ final class DetachedMenuItemTest extends TestCase
         $this->assertSame('link', $type);
     }
 
-    public function testSetIconImageEmptyStringNormalizesToNull(): void
+    public function testEmptyIconImageBecomesNull(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $item->setIconImage('');
@@ -87,7 +87,7 @@ final class DetachedMenuItemTest extends TestCase
         $this->assertNull($target);
     }
 
-    public function testSetTranslationDomainEmptyStringNormalizesToNull(): void
+    public function testEmptyTranslationDomainIsNull(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $item->setTranslationDomain('');
@@ -189,7 +189,7 @@ final class DetachedMenuItemTest extends TestCase
         $this->assertSame('/home', $german);
     }
 
-    public function testSetDependentActiveRoutesDeduplicatesAndDropsEmpty(): void
+    public function testDependentRoutesDeduplicated(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $input = ['app_home', '', 'app_about', 'app_home', 'app_contact'];
@@ -226,15 +226,6 @@ final class DetachedMenuItemTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    public static function provideIsActiveForRouteCases(): Generator
-    {
-        yield 'null current' => [null, 'app_home', [], false];
-        yield 'empty current' => ['', 'app_home', [], false];
-        yield 'direct match' => ['app_home', 'app_home', [], true];
-        yield 'dependent match' => ['app_blog_show', 'app_home', ['app_blog_show'], true];
-        yield 'no match' => ['app_other', 'app_home', ['app_blog'], false];
-    }
-
     #[DataProvider('provideIsPublishedAtChecksWindowCases')]
     public function testIsPublishedAtChecksWindow(
         ?string $publishedAt,
@@ -257,16 +248,6 @@ final class DetachedMenuItemTest extends TestCase
         $result = $item->isPublishedAt($reference);
 
         $this->assertSame($expected, $result);
-    }
-
-    public static function provideIsPublishedAtChecksWindowCases(): Generator
-    {
-        yield 'no window' => [null, null, '2024-06-01', true];
-        yield 'before window' => ['2024-07-01', null, '2024-06-01', false];
-        yield 'inside window' => ['2024-05-01', '2024-07-01', '2024-06-01', true];
-        yield 'at unpublish boundary' => [null, '2024-06-01', '2024-06-01', false];
-        yield 'after unpublish' => [null, '2024-06-01', '2024-07-01', false];
-        yield 'only published past' => ['2024-05-01', null, '2024-06-01', true];
     }
 
     public function testAddChildSetsParentReference(): void
@@ -373,5 +354,24 @@ final class DetachedMenuItemTest extends TestCase
         $this->assertCount(1, $children);
         $firstChildLabel = $children[0]->getLabel();
         $this->assertSame('Child', $firstChildLabel);
+    }
+
+    public static function provideIsActiveForRouteCases(): Generator
+    {
+        yield 'null current' => [null, 'app_home', [], false];
+        yield 'empty current' => ['', 'app_home', [], false];
+        yield 'direct match' => ['app_home', 'app_home', [], true];
+        yield 'dependent match' => ['app_blog_show', 'app_home', ['app_blog_show'], true];
+        yield 'no match' => ['app_other', 'app_home', ['app_blog'], false];
+    }
+
+    public static function provideIsPublishedAtChecksWindowCases(): Generator
+    {
+        yield 'no window' => [null, null, '2024-06-01', true];
+        yield 'before window' => ['2024-07-01', null, '2024-06-01', false];
+        yield 'inside window' => ['2024-05-01', '2024-07-01', '2024-06-01', true];
+        yield 'at unpublish boundary' => [null, '2024-06-01', '2024-06-01', false];
+        yield 'after unpublish' => [null, '2024-06-01', '2024-07-01', false];
+        yield 'only published past' => ['2024-05-01', null, '2024-06-01', true];
     }
 }

@@ -18,11 +18,6 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
  */
 final class SafeUriValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): SafeUriValidator
-    {
-        return new SafeUriValidator;
-    }
-
     public function testNullAndEmptyAreValid(): void
     {
         $constraint = new SafeUri;
@@ -80,5 +75,10 @@ final class SafeUriValidatorTest extends ConstraintValidatorTestCase
         $this->expectException(UnexpectedTypeException::class);
 
         $this->validator->validate('x', $constraint);
+    }
+
+    protected function createValidator(): SafeUriValidator
+    {
+        return new SafeUriValidator;
     }
 }

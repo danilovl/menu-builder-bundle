@@ -64,16 +64,20 @@ class MenuExtension extends AbstractExtension
 
     public function isActive(MenuItemInterface $item, ?string $currentRoute): bool
     {
-        if ($this->matcher->isCurrent($item) || $this->matcher->isAncestor($item)) {
+        $isCurrent = $this->matcher->isCurrent($item);
+        $isCurrentOrAncestor = $isCurrent || $this->matcher->isAncestor($item);
+        if ($isCurrentOrAncestor) {
             return true;
         }
+        $isActiveForRoute = $item->isActiveForRoute($currentRoute);
 
-        if ($item->isActiveForRoute($currentRoute)) {
+        if ($isActiveForRoute) {
             return true;
         }
 
         foreach ($item->getChildren() as $child) {
-            if ($this->isActive($child, $currentRoute)) {
+            $isActive = $this->isActive($child, $currentRoute);
+            if ($isActive) {
                 return true;
             }
         }
@@ -93,7 +97,9 @@ class MenuExtension extends AbstractExtension
     {
         $uri = $locale !== null ? $item->getUriForLocale($locale) : $item->getUri();
         if ($uri !== null && $uri !== '') {
-            return UriSafety::isSafe($uri) ? $uri : '#';
+            $isSafe = UriSafety::isSafe($uri);
+
+            return $isSafe ? $uri : '#';
         }
 
         $route = $item->getRoute();

@@ -48,10 +48,12 @@ class RouteVoter implements VoterInterface
             if (!array_key_exists($key, $currentParams)) {
                 return false;
             }
-            if (!self::stringifyScalar($currentParams[$key], $currentValue)) {
+            $stringifyScalar = self::stringifyScalar($currentParams[$key], $currentValue);
+            if (!$stringifyScalar) {
                 return false;
             }
-            if (!self::stringifyScalar($value, $itemValue)) {
+            $stringifyScalar = self::stringifyScalar($value, $itemValue);
+            if (!$stringifyScalar) {
                 return false;
             }
             if ($currentValue !== $itemValue) {

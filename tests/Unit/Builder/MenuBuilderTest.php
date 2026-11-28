@@ -17,14 +17,6 @@ use Danilovl\MenuBuilderBundle\Tests\Support\MockStorage;
 
 final class MenuBuilderTest extends TestCase
 {
-    private function makePermissionsAlwaysAllow(): MenuPermissionChecker
-    {
-        $auth = $this->createStub(AuthorizationCheckerInterface::class);
-        $auth->method('isGranted')->willReturn(true);
-
-        return new MenuPermissionChecker($auth);
-    }
-
     public function testBuildReturnsAllItemsWhenAllAllowed(): void
     {
         $storage = new MockStorage;
@@ -101,5 +93,13 @@ final class MenuBuilderTest extends TestCase
             $tree[1]->getLabel(),
         ];
         $this->assertSame(['First', 'Second'], $labels);
+    }
+
+    private function makePermissionsAlwaysAllow(): MenuPermissionChecker
+    {
+        $auth = $this->createStub(AuthorizationCheckerInterface::class);
+        $auth->method('isGranted')->willReturn(true);
+
+        return new MenuPermissionChecker($auth);
     }
 }

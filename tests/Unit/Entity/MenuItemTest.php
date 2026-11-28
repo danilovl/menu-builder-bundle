@@ -30,7 +30,7 @@ final class MenuItemTest extends TestCase
         $this->assertTrue($hasChildren);
     }
 
-    public function testHasChildrenIsFalseWhenAllChildrenAreSoftDeleted(): void
+    public function testNoChildrenWhenAllSoftDeleted(): void
     {
         $parent = new MenuItem('main', 'Parent');
         $child = new MenuItem('main', 'Child');

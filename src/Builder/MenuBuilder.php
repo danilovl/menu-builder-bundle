@@ -34,7 +34,8 @@ class MenuBuilder
     {
         $result = [];
         foreach ($items as $item) {
-            if (!$item->isActive() || !$item->isDisplayed() || !$this->permissions->canSee($item)) {
+            $isHidden = !$item->isActive() || !$item->isDisplayed() || !$this->permissions->canSee($item);
+            if ($isHidden) {
                 continue;
             }
 

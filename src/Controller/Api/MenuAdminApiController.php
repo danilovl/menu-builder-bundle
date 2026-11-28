@@ -89,7 +89,8 @@ readonly class MenuAdminApiController
         $payload = $this->exporter->export($name);
         $response = new JsonResponse($payload);
         $filename = sprintf('menu-%s.json', $name);
-        $response->headers->set('Content-Disposition', sprintf('attachment; filename="%s"', $filename));
+        $contentDisposition = sprintf('attachment; filename="%s"', $filename);
+        $response->headers->set('Content-Disposition', $contentDisposition);
 
         return $response;
     }

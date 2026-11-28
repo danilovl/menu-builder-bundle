@@ -26,15 +26,17 @@ class RoleCatalog
         }
 
         $roles = [self::DEFAULT_ROLE];
+        $has = $this->parameters->has(self::HIERARCHY_PARAM);
 
-        if ($this->parameters->has(self::HIERARCHY_PARAM)) {
+        if ($has) {
             $hierarchy = $this->parameters->get(self::HIERARCHY_PARAM);
             if (is_array($hierarchy)) {
                 $this->collectFromHierarchy($hierarchy, $roles);
             }
         }
+        $uniqueRoles = array_unique($roles);
 
-        $unique = array_values(array_unique($roles));
+        $unique = array_values($uniqueRoles);
         sort($unique);
 
         $this->cache = $unique;

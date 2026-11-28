@@ -135,7 +135,8 @@ readonly class MenuManager
     public function validate(MenuItemInterface $item): void
     {
         $route = $item->getRoute();
-        if ($route !== null && $route !== '' && !$this->routeChecker->exists($route)) {
+        $isBrokenRoute = $route !== null && $route !== '' && !$this->routeChecker->exists($route);
+        if ($isBrokenRoute) {
             $message = sprintf('Symfony route "%s" does not exist.', $route);
 
             throw new DomainException($message);
@@ -161,11 +162,13 @@ readonly class MenuManager
     {
         $uris = ['uri' => $item->getUri()];
         foreach ($item->getTranslations() as $locale => $translation) {
-            $uris[sprintf('translations[%s].uri', $locale)] = $translation['uri'] ?? null;
+            $translationUriPath = sprintf('translations[%s].uri', $locale);
+            $uris[$translationUriPath] = $translation['uri'] ?? null;
         }
 
         foreach ($uris as $path => $uri) {
-            if ($uri === null || $uri === '' || UriSafety::isSafe($uri)) {
+            $isSafeOrEmpty = $uri === null || $uri === '' || UriSafety::isSafe($uri);
+            if ($isSafeOrEmpty) {
                 continue;
             }
 

@@ -17,30 +17,12 @@ final class MenuItemTypeTest extends TestCase
         $this->assertTrue($isValid);
     }
 
-    public static function provideIsValidAcceptsKnownValuesCases(): Generator
-    {
-        yield 'link' => ['link'];
-        yield 'none' => ['none'];
-        yield 'divider' => ['divider'];
-        yield 'heading' => ['heading'];
-        yield 'external' => ['external'];
-        yield 'mega' => ['mega'];
-    }
-
     #[DataProvider('provideIsValidRejectsUnknownValuesCases')]
     public function testIsValidRejectsUnknownValues(string $value): void
     {
         $isValid = MenuItemType::isValid($value);
 
         $this->assertFalse($isValid);
-    }
-
-    public static function provideIsValidRejectsUnknownValuesCases(): Generator
-    {
-        yield 'empty' => [''];
-        yield 'unknown' => ['banner'];
-        yield 'mixed case' => ['Link'];
-        yield 'whitespace' => [' link '];
     }
 
     public function testTryFromReturnsEnum(): void
@@ -56,5 +38,23 @@ final class MenuItemTypeTest extends TestCase
         $resolved = MenuItemType::tryFrom($unknown);
 
         $this->assertNull($resolved);
+    }
+
+    public static function provideIsValidAcceptsKnownValuesCases(): Generator
+    {
+        yield 'link' => ['link'];
+        yield 'none' => ['none'];
+        yield 'divider' => ['divider'];
+        yield 'heading' => ['heading'];
+        yield 'external' => ['external'];
+        yield 'mega' => ['mega'];
+    }
+
+    public static function provideIsValidRejectsUnknownValuesCases(): Generator
+    {
+        yield 'empty' => [''];
+        yield 'unknown' => ['banner'];
+        yield 'mixed case' => ['Link'];
+        yield 'whitespace' => [' link '];
     }
 }

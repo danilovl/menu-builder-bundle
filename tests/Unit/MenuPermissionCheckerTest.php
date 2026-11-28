@@ -18,7 +18,7 @@ use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 final class MenuPermissionCheckerTest extends TestCase
 {
-    public function testCanSeeDelegatesToAuthorizationChecker(): void
+    public function testCanSeeUsesAuthorizationChecker(): void
     {
         $auth = $this->createMock(AuthorizationCheckerInterface::class);
         $auth->expects($this->once())
@@ -43,7 +43,7 @@ final class MenuPermissionCheckerTest extends TestCase
         $this->assertFalse($checker->canSee($item));
     }
 
-    public function testWithoutSecurityUnrestrictedItemIsVisible(): void
+    public function testNoSecurityShowsUnrestrictedItem(): void
     {
         $checker = new MenuPermissionChecker;
         $item = DetachedMenuItem::create('main', 'Home');
@@ -57,7 +57,7 @@ final class MenuPermissionCheckerTest extends TestCase
         $this->assertTrue($canSeeAnonymousOnly);
     }
 
-    public function testWithoutSecurityAuthenticatedOnlyItemIsHidden(): void
+    public function testNoSecurityHidesAuthOnlyItem(): void
     {
         $checker = new MenuPermissionChecker;
         $item = DetachedMenuItem::create('main', 'Profile');
@@ -68,7 +68,7 @@ final class MenuPermissionCheckerTest extends TestCase
         $this->assertFalse($canSee);
     }
 
-    public function testWithoutSecurityRoleRestrictedItemIsHidden(): void
+    public function testNoSecurityHidesRoleItem(): void
     {
         $checker = new MenuPermissionChecker;
         $item = DetachedMenuItem::create('main', 'Admin');
@@ -79,7 +79,7 @@ final class MenuPermissionCheckerTest extends TestCase
         $this->assertFalse($canSee);
     }
 
-    public function testWithoutSecurityUserRestrictedItemIsHidden(): void
+    public function testNoSecurityHidesUserItem(): void
     {
         $checker = new MenuPermissionChecker;
         $item = DetachedMenuItem::create('main', 'Private');
@@ -90,7 +90,7 @@ final class MenuPermissionCheckerTest extends TestCase
         $this->assertFalse($canSee);
     }
 
-    public function testWithoutSecurityUnpublishedItemIsHidden(): void
+    public function testNoSecurityHidesUnpublishedItem(): void
     {
         $checker = new MenuPermissionChecker;
         $tomorrow = new DateTimeImmutable('+1 day');

@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\{
 
 final class RouteVoterTest extends TestCase
 {
-    public function testReturnsNullWhenNoRouteAndNoDependents(): void
+    public function testNullWithoutRouteAndDependents(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $stack = new RequestStack;
@@ -35,7 +35,7 @@ final class RouteVoterTest extends TestCase
         $this->assertNull($vote);
     }
 
-    public function testReturnsNullWhenCurrentRouteIsMissingFromAttributes(): void
+    public function testNullWithoutCurrentRoute(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $item->setRoute('app_home');
@@ -66,7 +66,7 @@ final class RouteVoterTest extends TestCase
         $this->assertTrue($vote);
     }
 
-    public function testFalseWhenRouteMatchesButRouteParamsDiffer(): void
+    public function testFalseWhenRouteParamsDiffer(): void
     {
         $item = DetachedMenuItem::create('main', 'Show');
         $item->setRoute('app_show');
@@ -102,7 +102,7 @@ final class RouteVoterTest extends TestCase
         $this->assertTrue($vote);
     }
 
-    public function testTrueWhenCurrentRouteListedInDependents(): void
+    public function testTrueWhenRouteInDependents(): void
     {
         $item = DetachedMenuItem::create('main', 'Blog');
         $item->setRoute('app_blog_index');

@@ -717,10 +717,14 @@ class DetachedMenuItem implements MenuItemInterface
     {
         $value = $data[$key] ?? null;
         if (!is_string($value) && !is_int($value)) {
-            throw new InvalidArgumentException(sprintf('"%s" must be a string or int', $key));
+            $message = sprintf('"%s" must be a string or int', $key);
+
+            throw new InvalidArgumentException($message);
         }
         if (is_string($value) && $value === '') {
-            throw new InvalidArgumentException(sprintf('"%s" must be a non-empty string', $key));
+            $message = sprintf('"%s" must be a non-empty string', $key);
+
+            throw new InvalidArgumentException($message);
         }
 
         return $value;
@@ -733,7 +737,9 @@ class DetachedMenuItem implements MenuItemInterface
     {
         $value = $data[$key] ?? null;
         if (!is_string($value) || $value === '') {
-            throw new InvalidArgumentException(sprintf('"%s" must be a non-empty string', $key));
+            $message = sprintf('"%s" must be a non-empty string', $key);
+
+            throw new InvalidArgumentException($message);
         }
 
         return $value;
@@ -749,7 +755,9 @@ class DetachedMenuItem implements MenuItemInterface
             return null;
         }
         if (!is_string($value)) {
-            throw new InvalidArgumentException(sprintf('"%s" must be a string or null', $key));
+            $message = sprintf('"%s" must be a string or null', $key);
+
+            throw new InvalidArgumentException($message);
         }
 
         return $value;
@@ -765,7 +773,9 @@ class DetachedMenuItem implements MenuItemInterface
             return $default;
         }
         if (!is_int($value)) {
-            throw new InvalidArgumentException(sprintf('"%s" must be an int', $key));
+            $message = sprintf('"%s" must be an int', $key);
+
+            throw new InvalidArgumentException($message);
         }
 
         return $value;
@@ -781,7 +791,9 @@ class DetachedMenuItem implements MenuItemInterface
             return $default;
         }
         if (!is_bool($value)) {
-            throw new InvalidArgumentException(sprintf('"%s" must be a bool', $key));
+            $message = sprintf('"%s" must be a bool', $key);
+
+            throw new InvalidArgumentException($message);
         }
 
         return $value;
@@ -795,12 +807,16 @@ class DetachedMenuItem implements MenuItemInterface
     {
         $value = $data[$key] ?? [];
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('"%s" must be an array', $key));
+            $message = sprintf('"%s" must be an array', $key);
+
+            throw new InvalidArgumentException($message);
         }
         $clean = [];
         foreach ($value as $k => $v) {
             if (!is_string($k)) {
-                throw new InvalidArgumentException(sprintf('"%s" must be a string-keyed array', $key));
+                $message = sprintf('"%s" must be a string-keyed array', $key);
+
+                throw new InvalidArgumentException($message);
             }
             $clean[$k] = $v;
         }
@@ -816,12 +832,16 @@ class DetachedMenuItem implements MenuItemInterface
     {
         $value = $data[$key] ?? [];
         if (!is_array($value)) {
-            throw new InvalidArgumentException(sprintf('"%s" must be an array', $key));
+            $message = sprintf('"%s" must be an array', $key);
+
+            throw new InvalidArgumentException($message);
         }
         $clean = [];
         foreach ($value as $v) {
             if (!is_string($v)) {
-                throw new InvalidArgumentException(sprintf('"%s" must contain only strings', $key));
+                $message = sprintf('"%s" must contain only strings', $key);
+
+                throw new InvalidArgumentException($message);
             }
             $clean[] = $v;
         }

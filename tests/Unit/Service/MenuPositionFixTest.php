@@ -23,41 +23,6 @@ use Symfony\Component\Validator\Validation;
 
 final class MenuPositionFixTest extends TestCase
 {
-    private function makeManager(): MenuManager
-    {
-        $storage = new MockStorage;
-
-        $auth = $this->createStub(AuthorizationCheckerInterface::class);
-        $auth->method('isGranted')->willReturn(true);
-        $permissions = new MenuPermissionChecker($auth);
-
-        $config = new MenuBuilderConfig(
-            storageDriver: 'mock',
-            storageRedisDsn: null,
-            storageTtl: null,
-            storageKeyPrefix: 'menu_builder.',
-            storagePool: 'cache.app',
-            softDelete: true,
-            apiPrefix: '/api/menu',
-            apiPublicCacheTtl: 0,
-            routeCatalogPreloadLimit: 500,
-            renderDefaultTemplate: '@MenuBuilder/menu/default.html.twig',
-        );
-
-        $builder = new MenuBuilder($storage, $permissions);
-        $dispatcher = new EventDispatcher;
-        $validator = Validation::createValidatorBuilder()
-            ->enableAttributeMapping()
-            ->getValidator();
-
-        $routeCollection = new RouteCollection;
-        $router = $this->createStub(RouterInterface::class);
-        $router->method('getRouteCollection')->willReturn($routeCollection);
-        $routeChecker = new RouteExistenceChecker($router);
-
-        return new MenuManager($storage, $builder, $dispatcher, $validator, $config, $routeChecker);
-    }
-
     public function testNewItemsHaveIncreasingPosition(): void
     {
         $manager = $this->makeManager();
@@ -160,5 +125,40 @@ final class MenuPositionFixTest extends TestCase
         $this->assertSame('Item 1', $rootItems[1]->getLabel());
         $this->assertSame('Item 3', $rootItems[2]->getLabel());
         $this->assertSame('Item 4', $rootItems[3]->getLabel());
+    }
+
+    private function makeManager(): MenuManager
+    {
+        $storage = new MockStorage;
+
+        $auth = $this->createStub(AuthorizationCheckerInterface::class);
+        $auth->method('isGranted')->willReturn(true);
+        $permissions = new MenuPermissionChecker($auth);
+
+        $config = new MenuBuilderConfig(
+            storageDriver: 'mock',
+            storageRedisDsn: null,
+            storageTtl: null,
+            storageKeyPrefix: 'menu_builder.',
+            storagePool: 'cache.app',
+            softDelete: true,
+            apiPrefix: '/api/menu',
+            apiPublicCacheTtl: 0,
+            routeCatalogPreloadLimit: 500,
+            renderDefaultTemplate: '@MenuBuilder/menu/default.html.twig',
+        );
+
+        $builder = new MenuBuilder($storage, $permissions);
+        $dispatcher = new EventDispatcher;
+        $validator = Validation::createValidatorBuilder()
+            ->enableAttributeMapping()
+            ->getValidator();
+
+        $routeCollection = new RouteCollection;
+        $router = $this->createStub(RouterInterface::class);
+        $router->method('getRouteCollection')->willReturn($routeCollection);
+        $routeChecker = new RouteExistenceChecker($router);
+
+        return new MenuManager($storage, $builder, $dispatcher, $validator, $config, $routeChecker);
     }
 }

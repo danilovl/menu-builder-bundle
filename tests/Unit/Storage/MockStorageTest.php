@@ -76,7 +76,7 @@ final class MockStorageTest extends TestCase
         $this->assertSame(['footer', 'main'], $names);
     }
 
-    public function testGetTreeOnlyActiveFiltersInactiveAndHidden(): void
+    public function testActiveTreeSkipsInactiveAndHidden(): void
     {
         $storage = new MockStorage;
         $visible = DetachedMenuItem::create('main', 'Visible');
@@ -251,7 +251,7 @@ final class MockStorageTest extends TestCase
         $this->assertTrue($isFooterActive);
     }
 
-    public function testIsMenuActiveTrueWhenAtLeastOneItemActive(): void
+    public function testMenuActiveWithOneActiveItem(): void
     {
         $storage = new MockStorage;
         $a = DetachedMenuItem::create('main', 'A');
@@ -294,7 +294,7 @@ final class MockStorageTest extends TestCase
         $this->assertSame([0, 1, 2], $orderedPositions);
     }
 
-    public function testMoveRootIntoChildAttachesAndClearsRoot(): void
+    public function testMoveRootIntoChildClearsRoot(): void
     {
         $storage = new MockStorage;
         $parent = DetachedMenuItem::create('main', 'Parent');
@@ -331,7 +331,7 @@ final class MockStorageTest extends TestCase
         $this->assertCount(2, $rootTree);
     }
 
-    public function testMovePositionLargerThanListAppendsAtEnd(): void
+    public function testMoveBeyondListAppendsAtEnd(): void
     {
         $storage = new MockStorage;
         $a = DetachedMenuItem::create('main', 'A');

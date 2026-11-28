@@ -229,9 +229,10 @@ class CacheStorage implements StorageInterface
         $this->cache->delete($this->key(self::KEY_TREE_PREFIX . $name));
 
         $names = $this->loadNames();
-        $filteredNames = array_values(array_filter($names, static function (string $value) use ($name): bool {
+        $filtered = array_filter($names, static function (string $value) use ($name): bool {
             return $value !== $name;
-        }));
+        });
+        $filteredNames = array_values($filtered);
         $this->saveNames($filteredNames);
 
         $index = $this->loadIndex();
@@ -302,7 +303,8 @@ class CacheStorage implements StorageInterface
             if (count($matches) >= $limit) {
                 return;
             }
-            if ($this->nodeMatches($node, $needle)) {
+            $nodeMatches = $this->nodeMatches($node, $needle);
+            if ($nodeMatches) {
                 $matches[] = $node;
             }
             $children = iterator_to_array($node->getChildren());
@@ -486,7 +488,8 @@ class CacheStorage implements StorageInterface
                 return true;
             }
             $children = iterator_to_array($node->getChildren());
-            if ($this->treeHasActive($children)) {
+            $treeHasActive = $this->treeHasActive($children);
+            if ($treeHasActive) {
                 return true;
             }
         }
@@ -509,9 +512,10 @@ class CacheStorage implements StorageInterface
     private function renameInNamesList(string $oldName, string $newName): void
     {
         $current = $this->loadNames();
-        $current = array_values(array_filter($current, static function (string $value) use ($oldName): bool {
+        $filtered = array_filter($current, static function (string $value) use ($oldName): bool {
             return $value !== $oldName;
-        }));
+        });
+        $current = array_values($filtered);
         if (!in_array($newName, $current, true)) {
             $current[] = $newName;
         }
@@ -556,7 +560,8 @@ class CacheStorage implements StorageInterface
         }
         $tree = [];
         foreach ($raw as $data) {
-            if (!is_array($data) || !self::isStringKeyed($data)) {
+            $isInvalidData = !is_array($data) || !self::isStringKeyed($data);
+            if ($isInvalidData) {
                 continue;
             }
             $tree[] = DetachedMenuItem::fromArray($data);
@@ -702,8 +707,9 @@ class CacheStorage implements StorageInterface
             if (!$node instanceof DetachedMenuItem) {
                 continue;
             }
+            $id = $node->getId();
 
-            $index[$node->getId()] = $menuName;
+            $index[$id] = $menuName;
             $children = iterator_to_array($node->getChildren());
             $this->collectIds($children, $menuName, $index);
         }

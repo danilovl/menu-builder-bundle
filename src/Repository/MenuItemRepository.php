@@ -34,8 +34,9 @@ class MenuItemRepository extends ServiceEntityRepository
             $qb->andWhere('i.active = true')
                 ->andWhere('i.isDisplayed = true');
         }
+        $result = $qb->getQuery()->getResult();
 
-        return self::filterMenuItems($qb->getQuery()->getResult());
+        return self::filterMenuItems($result);
     }
 
     /**
@@ -44,6 +45,8 @@ class MenuItemRepository extends ServiceEntityRepository
     public function findAllByMenu(string $menuName, bool $onlyActive = true): array
     {
         $qb = $this->createQueryBuilder('i')
+            ->addSelect('child')
+            ->leftJoin('i.children', 'child')
             ->where('i.menuName = :name')
             ->andWhere('i.deletedAt IS NULL')
             ->setParameter('name', $menuName)
@@ -53,8 +56,9 @@ class MenuItemRepository extends ServiceEntityRepository
             $qb->andWhere('i.active = true')
                 ->andWhere('i.isDisplayed = true');
         }
+        $result = $qb->getQuery()->getResult();
 
-        return self::filterMenuItems($qb->getQuery()->getResult());
+        return self::filterMenuItems($result);
     }
 
     /**
@@ -142,8 +146,9 @@ class MenuItemRepository extends ServiceEntityRepository
             $qb->andWhere('i.parent = :parent')
                 ->setParameter('parent', $parent);
         }
+        $result = $qb->getQuery()->getResult();
 
-        return self::filterMenuItems($qb->getQuery()->getResult());
+        return self::filterMenuItems($result);
     }
 
     public function reorder(MenuItem $item, ?MenuItem $newParent, int $newPosition): void
@@ -151,12 +156,14 @@ class MenuItemRepository extends ServiceEntityRepository
         $em = $this->getEntityManager();
         $oldParent = $item->getParent();
         $menuName = $item->getMenuName();
+        $isSameParent = $this->isSameParent($oldParent, $newParent);
 
-        if ($this->isSameParent($oldParent, $newParent) && $item->getPosition() === $newPosition) {
+        if ($isSameParent && $item->getPosition() === $newPosition) {
             return;
         }
+        $isSameParent = $this->isSameParent($oldParent, $newParent);
 
-        if (!$this->isSameParent($oldParent, $newParent)) {
+        if (!$isSameParent) {
             $oldSiblings = $this->findByParent($menuName, $oldParent);
             $pos = 0;
             foreach ($oldSiblings as $sibling) {

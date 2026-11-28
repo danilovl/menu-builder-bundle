@@ -27,8 +27,9 @@ class SafeUriValidator extends ConstraintValidator
         if (!is_string($value)) {
             throw new UnexpectedValueException($value, 'string');
         }
+        $isSafe = UriSafety::isSafe($value);
 
-        if (UriSafety::isSafe($value)) {
+        if ($isSafe) {
             return;
         }
 

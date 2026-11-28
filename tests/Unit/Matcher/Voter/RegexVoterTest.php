@@ -51,7 +51,7 @@ final class RegexVoterTest extends TestCase
         $this->assertNull($vote);
     }
 
-    public function testTrueWhenAnyConfiguredPatternMatchesUri(): void
+    public function testTrueWhenAnyPatternMatchesUri(): void
     {
         $item = DetachedMenuItem::create('main', 'Admin');
         $request = Request::create('/admin/users');
@@ -78,7 +78,7 @@ final class RegexVoterTest extends TestCase
         $this->assertNull($vote);
     }
 
-    public function testItemAttributeOverridesGlobalPatternsString(): void
+    public function testItemStringOverridesGlobalPatterns(): void
     {
         $item = DetachedMenuItem::create('main', 'Custom');
         $item->setAttributes(['regex_patterns' => '#^/custom#']);
@@ -93,7 +93,7 @@ final class RegexVoterTest extends TestCase
         $this->assertTrue($vote);
     }
 
-    public function testItemAttributeOverridesGlobalPatternsArray(): void
+    public function testItemArrayOverridesGlobalPatterns(): void
     {
         $perItem = ['#^/custom#', '#^/special#'];
         $item = DetachedMenuItem::create('main', 'Custom');
@@ -109,7 +109,7 @@ final class RegexVoterTest extends TestCase
         $this->assertTrue($vote);
     }
 
-    public function testItemAttributeFiltersOutNonStringEntries(): void
+    public function testItemAttributeSkipsNonStrings(): void
     {
         $perItem = ['', '#^/valid#', 42];
         $item = DetachedMenuItem::create('main', 'Custom');

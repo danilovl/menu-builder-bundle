@@ -61,7 +61,8 @@ readonly class MenuValidateRoutesCommand
     {
         foreach ($items as $item) {
             $route = $item->getRoute();
-            if ($route !== null && $route !== '' && !$this->routeChecker->exists($route)) {
+            $isBrokenRoute = $route !== null && $route !== '' && !$this->routeChecker->exists($route);
+            if ($isBrokenRoute) {
                 $broken[] = [$menuName, $item->getLabel(), $route];
             }
 

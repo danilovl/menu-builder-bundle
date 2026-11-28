@@ -33,8 +33,9 @@ final readonly class SameOriginRequestListener
         if (!is_string($route) || !str_starts_with($route, self::ROUTE_PREFIX)) {
             return;
         }
+        $isSameOrigin = $this->isSameOrigin($request);
 
-        if ($this->isSameOrigin($request)) {
+        if ($isSameOrigin) {
             return;
         }
 

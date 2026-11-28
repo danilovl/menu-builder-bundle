@@ -17,34 +17,6 @@ use Throwable;
 
 final class MenuExtensionTest extends TestCase
 {
-    private function makeExtension(?Throwable $generatorException = null): MenuExtension
-    {
-        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
-        if ($generatorException !== null) {
-            $urlGenerator->method('generate')->willThrowException($generatorException);
-        } else {
-            $urlGenerator->method('generate')->willReturn('/generated');
-        }
-
-        $config = new MenuBuilderConfig(
-            storageDriver: 'mock',
-            storageRedisDsn: null,
-            storageTtl: null,
-            storageKeyPrefix: 'menu_builder.',
-            storagePool: 'cache.app',
-            softDelete: true,
-            apiPrefix: '/api/menu',
-            apiPublicCacheTtl: 0,
-            routeCatalogPreloadLimit: 500,
-            renderDefaultTemplate: '@MenuBuilder/menu/default.html.twig',
-        );
-
-        $menuManager = $this->createStub(MenuManager::class);
-        $matcher = new Matcher;
-
-        return new MenuExtension($menuManager, $urlGenerator, $matcher, $config);
-    }
-
     public function testSafeUriIsReturned(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
@@ -124,5 +96,33 @@ final class MenuExtensionTest extends TestCase
         $url = $extension->url($item);
 
         $this->assertSame('#', $url);
+    }
+
+    private function makeExtension(?Throwable $generatorException = null): MenuExtension
+    {
+        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+        if ($generatorException !== null) {
+            $urlGenerator->method('generate')->willThrowException($generatorException);
+        } else {
+            $urlGenerator->method('generate')->willReturn('/generated');
+        }
+
+        $config = new MenuBuilderConfig(
+            storageDriver: 'mock',
+            storageRedisDsn: null,
+            storageTtl: null,
+            storageKeyPrefix: 'menu_builder.',
+            storagePool: 'cache.app',
+            softDelete: true,
+            apiPrefix: '/api/menu',
+            apiPublicCacheTtl: 0,
+            routeCatalogPreloadLimit: 500,
+            renderDefaultTemplate: '@MenuBuilder/menu/default.html.twig',
+        );
+
+        $menuManager = $this->createStub(MenuManager::class);
+        $matcher = new Matcher;
+
+        return new MenuExtension($menuManager, $urlGenerator, $matcher, $config);
     }
 }

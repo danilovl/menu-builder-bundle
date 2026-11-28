@@ -10,7 +10,7 @@ final class RoleCatalogTest extends TestCase
 {
     private const string HIERARCHY_PARAM = 'security.role_hierarchy.roles';
 
-    public function testAllReturnsDefaultRoleWhenNoHierarchyAvailable(): void
+    public function testDefaultRoleWithoutHierarchy(): void
     {
         $bag = $this->createMock(ParameterBagInterface::class);
         $bag->method('has')->with(self::HIERARCHY_PARAM)->willReturn(false);
@@ -50,10 +50,11 @@ final class RoleCatalogTest extends TestCase
 
         $catalog = new RoleCatalog($bag);
         $roles = $catalog->all();
-
-        $userCount = count(array_filter($roles, static function (string $role): bool {
+        $filtered = array_filter($roles, static function (string $role): bool {
             return $role === 'ROLE_USER';
-        }));
+        });
+
+        $userCount = count($filtered);
         $this->assertSame(1, $userCount);
     }
 

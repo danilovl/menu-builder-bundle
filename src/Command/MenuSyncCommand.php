@@ -72,7 +72,8 @@ readonly class MenuSyncCommand
     {
         $items = $this->menus->getAllItems($menuName);
         foreach ($items as $item) {
-            if ($this->matches($item, $label, $route)) {
+            $matches = $this->matches($item, $label, $route);
+            if ($matches) {
                 return $item;
             }
 
@@ -88,7 +89,8 @@ readonly class MenuSyncCommand
     private function findInChildren(MenuItemInterface $parent, string $label, ?string $route): ?MenuItemInterface
     {
         foreach ($parent->getChildren() as $child) {
-            if ($this->matches($child, $label, $route)) {
+            $matches = $this->matches($child, $label, $route);
+            if ($matches) {
                 return $child;
             }
 

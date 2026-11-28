@@ -17,26 +17,12 @@ final class MenuItemVisibilityTest extends TestCase
         $this->assertTrue($isValid);
     }
 
-    public static function provideIsValidAcceptsKnownValuesCases(): Generator
-    {
-        yield 'always' => ['always'];
-        yield 'authenticated' => ['authenticated'];
-        yield 'anonymous' => ['anonymous'];
-    }
-
     #[DataProvider('provideIsValidRejectsUnknownValuesCases')]
     public function testIsValidRejectsUnknownValues(string $value): void
     {
         $isValid = MenuItemVisibility::isValid($value);
 
         $this->assertFalse($isValid);
-    }
-
-    public static function provideIsValidRejectsUnknownValuesCases(): Generator
-    {
-        yield 'empty' => [''];
-        yield 'unknown' => ['private'];
-        yield 'mixed case' => ['Always'];
     }
 
     public function testTryFromReturnsEnum(): void
@@ -52,5 +38,19 @@ final class MenuItemVisibilityTest extends TestCase
         $resolved = MenuItemVisibility::tryFrom($unknown);
 
         $this->assertNull($resolved);
+    }
+
+    public static function provideIsValidAcceptsKnownValuesCases(): Generator
+    {
+        yield 'always' => ['always'];
+        yield 'authenticated' => ['authenticated'];
+        yield 'anonymous' => ['anonymous'];
+    }
+
+    public static function provideIsValidRejectsUnknownValuesCases(): Generator
+    {
+        yield 'empty' => [''];
+        yield 'unknown' => ['private'];
+        yield 'mixed case' => ['Always'];
     }
 }

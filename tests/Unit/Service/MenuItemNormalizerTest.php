@@ -11,7 +11,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class MenuItemNormalizerTest extends TestCase
 {
-    public function testNormalizeReturnsArrayWithExpectedKeys(): void
+    public function testNormalizeReturnsExpectedKeys(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $item->setUri('/home');
@@ -55,7 +55,7 @@ final class MenuItemNormalizerTest extends TestCase
         $this->assertSame('Home RU', $result['resolvedLabel']);
     }
 
-    public function testNormalizeFallsBackToDefaultLabelWithoutTranslation(): void
+    public function testNormalizeFallsBackToLabel(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
 
@@ -65,7 +65,7 @@ final class MenuItemNormalizerTest extends TestCase
         $this->assertSame('Home', $result['resolvedLabel']);
     }
 
-    public function testNormalizeUsesTranslatorWhenLabelTranslatedFlagSet(): void
+    public function testNormalizeTranslatesLabel(): void
     {
         $item = DetachedMenuItem::create('main', 'menu.home');
         $item->setLabelTranslated(true);
@@ -96,7 +96,7 @@ final class MenuItemNormalizerTest extends TestCase
         $this->assertSame($expected, $result['publishedAt']);
     }
 
-    public function testNormalizeTreeCallsNormalizeForEveryRoot(): void
+    public function testNormalizeTreeCoversEveryRoot(): void
     {
         $first = DetachedMenuItem::create('main', 'First');
         $second = DetachedMenuItem::create('main', 'Second');
@@ -110,7 +110,7 @@ final class MenuItemNormalizerTest extends TestCase
         $this->assertSame('Second', $result[1]['label']);
     }
 
-    public function testNormalizeIncludesParentIdWhenAttached(): void
+    public function testNormalizeIncludesParentId(): void
     {
         $parent = DetachedMenuItem::create('main', 'Parent');
         $child = DetachedMenuItem::create('main', 'Child');

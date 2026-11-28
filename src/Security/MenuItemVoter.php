@@ -43,7 +43,8 @@ class MenuItemVoter extends Voter
         }
 
         $required = $subject->getRequiredRoles();
-        if ($required !== [] && !$this->hasAnyRole($required)) {
+        $isMissingRole = $required !== [] && !$this->hasAnyRole($required);
+        if ($isMissingRole) {
             return false;
         }
 

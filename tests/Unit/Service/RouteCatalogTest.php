@@ -13,7 +13,7 @@ use Symfony\Component\Routing\{
 
 final class RouteCatalogTest extends TestCase
 {
-    public function testAllConvertsRouteCollectionToRouteInfo(): void
+    public function testAllConvertsRoutesToRouteInfo(): void
     {
         $collection = new RouteCollection;
         $homeRoute = new Route('/');

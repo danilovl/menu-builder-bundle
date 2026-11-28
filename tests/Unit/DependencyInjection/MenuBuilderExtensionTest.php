@@ -17,23 +17,7 @@ final class MenuBuilderExtensionTest extends TestCase
 {
     private const string EXCLUDED_TAG = 'container.excluded';
 
-    /**
-     * @param array<string, class-string>|null $bundles
-     */
-    private function load(?array $bundles): ContainerBuilder
-    {
-        $container = new ContainerBuilder;
-        if ($bundles !== null) {
-            $container->setParameter('kernel.bundles', $bundles);
-        }
-
-        $extension = new MenuBuilderExtension;
-        $extension->load([], $container);
-
-        return $container;
-    }
-
-    public function testVoterIsRegisteredWhenSecurityBundleIsEnabled(): void
+    public function testVoterRegisteredWithSecurity(): void
     {
         $container = $this->load(['SecurityBundle' => SecurityBundle::class]);
 
@@ -42,7 +26,7 @@ final class MenuBuilderExtensionTest extends TestCase
         $this->assertTrue($hasVoter);
     }
 
-    public function testVoterIsRemovedWhenSecurityBundleIsNotEnabled(): void
+    public function testVoterRemovedWithoutSecurity(): void
     {
         $container = $this->load([]);
 
@@ -51,7 +35,7 @@ final class MenuBuilderExtensionTest extends TestCase
         $this->assertFalse($hasVoter);
     }
 
-    public function testVoterIsRemovedWithoutKernelBundlesParameter(): void
+    public function testVoterRemovedWithoutBundlesParam(): void
     {
         $container = $this->load(null);
 
@@ -76,5 +60,21 @@ final class MenuBuilderExtensionTest extends TestCase
         $this->assertFalse($isListenerExcluded);
         $this->assertFalse($isValidatorExcluded);
         $this->assertTrue($isConstraintExcluded);
+    }
+
+    /**
+     * @param array<string, class-string>|null $bundles
+     */
+    private function load(?array $bundles): ContainerBuilder
+    {
+        $container = new ContainerBuilder;
+        if ($bundles !== null) {
+            $container->setParameter('kernel.bundles', $bundles);
+        }
+
+        $extension = new MenuBuilderExtension;
+        $extension->load([], $container);
+
+        return $container;
     }
 }

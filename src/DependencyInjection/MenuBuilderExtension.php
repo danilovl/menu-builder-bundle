@@ -39,8 +39,10 @@ class MenuBuilderExtension extends Extension
         $fileLocator = new FileLocator(__DIR__ . '/../Resources/config');
         $loader = new YamlFileLoader($container, $fileLocator);
         $loader->load('services.yaml');
+        $isSecurityBundleEnabled = self::isSecurityBundleEnabled($container);
+        $hasVoter = $container->hasDefinition(MenuItemVoter::class);
 
-        if (!self::isSecurityBundleEnabled($container) && $container->hasDefinition(MenuItemVoter::class)) {
+        if (!$isSecurityBundleEnabled && $hasVoter) {
             $container->removeDefinition(MenuItemVoter::class);
         }
 
@@ -58,7 +60,8 @@ class MenuBuilderExtension extends Extension
 
     private static function isSecurityBundleEnabled(ContainerBuilder $container): bool
     {
-        if (!$container->hasParameter('kernel.bundles')) {
+        $hasKernelBundles = $container->hasParameter('kernel.bundles');
+        if (!$hasKernelBundles) {
             return false;
         }
 

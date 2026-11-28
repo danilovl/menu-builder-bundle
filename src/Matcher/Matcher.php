@@ -21,7 +21,8 @@ class Matcher
 
     public function isCurrent(MenuItemInterface $item): bool
     {
-        if ($this->cache->offsetExists($item)) {
+        $exists = $this->cache->offsetExists($item);
+        if ($exists) {
             return $this->cache[$item];
         }
 
@@ -49,7 +50,9 @@ class Matcher
 
         $childDepth = $depth === null ? null : $depth - 1;
         foreach ($item->getChildren() as $child) {
-            if ($this->isCurrent($child) || $this->isAncestor($child, $childDepth)) {
+            $isCurrent = $this->isCurrent($child);
+            $isCurrentOrAncestor = $isCurrent || $this->isAncestor($child, $childDepth);
+            if ($isCurrentOrAncestor) {
                 return true;
             }
         }

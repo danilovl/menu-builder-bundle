@@ -604,7 +604,8 @@ class MenuItem implements MenuItemInterface
         if (!$child instanceof self) {
             throw new InvalidArgumentException('Child must be an instance of ' . self::class);
         }
-        if ($this->children->contains($child)) {
+        $contains = $this->children->contains($child);
+        if ($contains) {
             return $this;
         }
 
@@ -631,7 +632,8 @@ class MenuItem implements MenuItemInterface
         if (!$child instanceof self) {
             return $this;
         }
-        if (!$this->children->removeElement($child)) {
+        $removed = $this->children->removeElement($child);
+        if (!$removed) {
             return $this;
         }
         if ($child->getParent() === $this) {

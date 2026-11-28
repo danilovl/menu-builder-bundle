@@ -26,46 +26,6 @@ use Symfony\Component\Validator\Validation;
 
 final class MenuManagerTest extends TestCase
 {
-    /**
-     * @return array{0: MenuManager, 1: MockStorage}
-     */
-    private function makeManager(): array
-    {
-        $storage = new MockStorage;
-
-        $auth = $this->createStub(AuthorizationCheckerInterface::class);
-        $auth->method('isGranted')->willReturn(true);
-        $permissions = new MenuPermissionChecker($auth);
-
-        $config = new MenuBuilderConfig(
-            storageDriver: 'mock',
-            storageRedisDsn: null,
-            storageTtl: null,
-            storageKeyPrefix: 'menu_builder.',
-            storagePool: 'cache.app',
-            softDelete: true,
-            apiPrefix: '/api/menu',
-            apiPublicCacheTtl: 0,
-            routeCatalogPreloadLimit: 500,
-            renderDefaultTemplate: '@MenuBuilder/menu/default.html.twig',
-        );
-
-        $builder = new MenuBuilder($storage, $permissions);
-        $dispatcher = new EventDispatcher;
-        $validator = Validation::createValidatorBuilder()
-            ->enableAttributeMapping()
-            ->getValidator();
-
-        $routeCollection = new RouteCollection;
-        $router = $this->createStub(RouterInterface::class);
-        $router->method('getRouteCollection')->willReturn($routeCollection);
-        $routeChecker = new RouteExistenceChecker($router);
-
-        $manager = new MenuManager($storage, $builder, $dispatcher, $validator, $config, $routeChecker);
-
-        return [$manager, $storage];
-    }
-
     public function testCreateAndFetch(): void
     {
         [$manager] = $this->makeManager();
@@ -94,8 +54,9 @@ final class MenuManagerTest extends TestCase
             'uri' => '/sub',
             'parentId' => $root->getId(),
         ]);
+        $id = $child->getParent()?->getId();
 
-        $this->assertSame($root->getId(), $child->getParent()?->getId());
+        $this->assertSame($root->getId(), $id);
 
         // Move child back to root level.
         $childId = $child->getId();
@@ -183,7 +144,7 @@ final class MenuManagerTest extends TestCase
         $manager->update($itemId, $updateData);
     }
 
-    public function testImportRejectsUnsafeUriBeforePersisting(): void
+    public function testImportRejectsUnsafeUri(): void
     {
         [$manager, $storage] = $this->makeManager();
         $importer = new MenuImporter($manager);
@@ -208,7 +169,7 @@ final class MenuManagerTest extends TestCase
         $this->assertSame([], $tree);
     }
 
-    public function testImportRejectsUnsafeTranslationUriInChild(): void
+    public function testImportRejectsUnsafeChildUri(): void
     {
         [$manager] = $this->makeManager();
         $importer = new MenuImporter($manager);
@@ -230,5 +191,45 @@ final class MenuManagerTest extends TestCase
         $this->expectExceptionMessage('translations[en].uri');
 
         $importer->import($payload);
+    }
+
+    /**
+     * @return array{0: MenuManager, 1: MockStorage}
+     */
+    private function makeManager(): array
+    {
+        $storage = new MockStorage;
+
+        $auth = $this->createStub(AuthorizationCheckerInterface::class);
+        $auth->method('isGranted')->willReturn(true);
+        $permissions = new MenuPermissionChecker($auth);
+
+        $config = new MenuBuilderConfig(
+            storageDriver: 'mock',
+            storageRedisDsn: null,
+            storageTtl: null,
+            storageKeyPrefix: 'menu_builder.',
+            storagePool: 'cache.app',
+            softDelete: true,
+            apiPrefix: '/api/menu',
+            apiPublicCacheTtl: 0,
+            routeCatalogPreloadLimit: 500,
+            renderDefaultTemplate: '@MenuBuilder/menu/default.html.twig',
+        );
+
+        $builder = new MenuBuilder($storage, $permissions);
+        $dispatcher = new EventDispatcher;
+        $validator = Validation::createValidatorBuilder()
+            ->enableAttributeMapping()
+            ->getValidator();
+
+        $routeCollection = new RouteCollection;
+        $router = $this->createStub(RouterInterface::class);
+        $router->method('getRouteCollection')->willReturn($routeCollection);
+        $routeChecker = new RouteExistenceChecker($router);
+
+        $manager = new MenuManager($storage, $builder, $dispatcher, $validator, $config, $routeChecker);
+
+        return [$manager, $storage];
     }
 }

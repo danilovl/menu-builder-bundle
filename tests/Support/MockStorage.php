@@ -68,7 +68,9 @@ final class MockStorage implements StorageInterface
 
     public function findById(int|string $id): ?MenuItemInterface
     {
-        return $this->byId[(string) $id] ?? null;
+        $idString = (string) $id;
+
+        return $this->byId[$idString] ?? null;
     }
 
     /**
@@ -111,7 +113,8 @@ final class MockStorage implements StorageInterface
     {
         $id = $item->getId();
         if ($id !== null) {
-            unset($this->byId[(string) $id]);
+            $idString = (string) $id;
+            unset($this->byId[$idString]);
         }
 
         $name = $item->getMenuName();
@@ -193,7 +196,8 @@ final class MockStorage implements StorageInterface
             if (count($matches) >= $limit) {
                 break;
             }
-            if ($this->itemMatches($item, $needle)) {
+            $itemMatches = $this->itemMatches($item, $needle);
+            if ($itemMatches) {
                 $matches[] = $item;
             }
         }

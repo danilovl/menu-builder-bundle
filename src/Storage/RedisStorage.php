@@ -33,7 +33,8 @@ class RedisStorage implements StorageInterface
         }
         $tree = [];
         foreach ($data as $entry) {
-            if (!is_array($entry) || !self::isStringKeyed($entry)) {
+            $isInvalidEntry = !is_array($entry) || !self::isStringKeyed($entry);
+            if ($isInvalidEntry) {
                 continue;
             }
             $tree[] = DetachedMenuItem::fromArray($entry);
@@ -265,7 +266,8 @@ class RedisStorage implements StorageInterface
             if (count($matches) >= $limit) {
                 return;
             }
-            if ($this->nodeMatches($node, $needle)) {
+            $nodeMatches = $this->nodeMatches($node, $needle);
+            if ($nodeMatches) {
                 $matches[] = $node;
             }
             $children = iterator_to_array($node->getChildren());
@@ -462,7 +464,8 @@ class RedisStorage implements StorageInterface
                 return true;
             }
             $children = iterator_to_array($node->getChildren());
-            if ($this->treeHasActive($children)) {
+            $treeHasActive = $this->treeHasActive($children);
+            if ($treeHasActive) {
                 return true;
             }
         }
@@ -601,8 +604,9 @@ class RedisStorage implements StorageInterface
             if (!$node instanceof DetachedMenuItem) {
                 continue;
             }
+            $id = $node->getId();
 
-            $index[$node->getId()] = $menuName;
+            $index[$id] = $menuName;
             $children = iterator_to_array($node->getChildren());
             $this->collectIds($children, $menuName, $index);
         }

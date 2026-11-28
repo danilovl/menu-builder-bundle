@@ -18,28 +18,6 @@ final class SameOriginRequestListenerTest extends TestCase
     /**
      * @param array<string, string> $headers
      */
-    private function dispatch(
-        array $headers,
-        string $method = Request::METHOD_POST,
-        string $route = 'danilovl_menu_builder_api_admin_create',
-        int $requestType = HttpKernelInterface::MAIN_REQUEST
-    ): RequestEvent {
-        $request = Request::create('http://admin.example.com/api/menu/admin/items', $method);
-        $request->attributes->set('_route', $route);
-        $request->headers->add($headers);
-
-        $kernel = $this->createStub(HttpKernelInterface::class);
-        $event = new RequestEvent($kernel, $request, $requestType);
-
-        $listener = new SameOriginRequestListener;
-        $listener($event);
-
-        return $event;
-    }
-
-    /**
-     * @param array<string, string> $headers
-     */
     #[DataProvider('provideAllowedCases')]
     public function testAllowed(array $headers): void
     {
@@ -119,5 +97,27 @@ final class SameOriginRequestListenerTest extends TestCase
         ]];
         yield 'origin fallback, foreign host' => [['Origin' => 'https://evil.example.org']];
         yield 'origin fallback, opaque origin' => [['Origin' => 'null']];
+    }
+
+    /**
+     * @param array<string, string> $headers
+     */
+    private function dispatch(
+        array $headers,
+        string $method = Request::METHOD_POST,
+        string $route = 'danilovl_menu_builder_api_admin_create',
+        int $requestType = HttpKernelInterface::MAIN_REQUEST
+    ): RequestEvent {
+        $request = Request::create('http://admin.example.com/api/menu/admin/items', $method);
+        $request->attributes->set('_route', $route);
+        $request->headers->add($headers);
+
+        $kernel = $this->createStub(HttpKernelInterface::class);
+        $event = new RequestEvent($kernel, $request, $requestType);
+
+        $listener = new SameOriginRequestListener;
+        $listener($event);
+
+        return $event;
     }
 }

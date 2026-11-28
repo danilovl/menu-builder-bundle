@@ -28,7 +28,7 @@ final class MatcherTest extends TestCase
         $this->assertTrue($isCurrent);
     }
 
-    public function testIsCurrentReturnsFalseWhenAllVotersAbstain(): void
+    public function testNotCurrentWhenVotersAbstain(): void
     {
         $item = DetachedMenuItem::create('main', 'Home');
         $voter = $this->createStub(VoterInterface::class);
@@ -114,7 +114,7 @@ final class MatcherTest extends TestCase
         $this->assertTrue($depthTwo);
     }
 
-    public function testIsAncestorReturnsFalseWhenDepthIsZero(): void
+    public function testNotAncestorAtZeroDepth(): void
     {
         $parent = DetachedMenuItem::create('main', 'Parent');
         $child = DetachedMenuItem::create('main', 'Child');

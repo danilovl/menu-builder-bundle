@@ -115,8 +115,9 @@ readonly class MenuItemNormalizer
         if ($uri === null || $uri === '') {
             return $uri;
         }
+        $isSafe = UriSafety::isSafe($uri);
 
-        return UriSafety::isSafe($uri) ? $uri : null;
+        return $isSafe ? $uri : null;
     }
 
     /**
@@ -126,7 +127,8 @@ readonly class MenuItemNormalizer
     private static function sanitizeTranslations(array $translations): array
     {
         foreach ($translations as $locale => $translation) {
-            if (isset($translation['uri']) && !UriSafety::isSafe($translation['uri'])) {
+            $hasUnsafeUri = isset($translation['uri']) && !UriSafety::isSafe($translation['uri']);
+            if ($hasUnsafeUri) {
                 unset($translation['uri']);
                 $translations[$locale] = $translation;
             }

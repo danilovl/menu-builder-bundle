@@ -28,7 +28,8 @@ readonly class MenuImporter
 
         $created = 0;
         foreach ($items as $itemData) {
-            if (!is_array($itemData) || !self::isStringKeyed($itemData)) {
+            $isInvalidItem = !is_array($itemData) || !self::isStringKeyed($itemData);
+            if ($isInvalidItem) {
                 continue;
             }
 
@@ -65,7 +66,8 @@ readonly class MenuImporter
         $children = $data['children'] ?? [];
         if (is_array($children)) {
             foreach ($children as $childData) {
-                if (!is_array($childData) || !self::isStringKeyed($childData)) {
+                $isInvalidChild = !is_array($childData) || !self::isStringKeyed($childData);
+                if ($isInvalidChild) {
                     continue;
                 }
                 /** @var array<string, mixed> $childData */
@@ -90,13 +92,15 @@ readonly class MenuImporter
         if (is_array($translations)) {
             foreach ($translations as $locale => $translation) {
                 if (is_array($translation)) {
-                    $uris[sprintf('translations[%s].uri', $locale)] = $translation['uri'] ?? null;
+                    $translationUriPath = sprintf('translations[%s].uri', $locale);
+                    $uris[$translationUriPath] = $translation['uri'] ?? null;
                 }
             }
         }
 
         foreach ($uris as $path => $uri) {
-            if (!is_string($uri) || $uri === '' || UriSafety::isSafe($uri)) {
+            $isSafeOrEmpty = !is_string($uri) || $uri === '' || UriSafety::isSafe($uri);
+            if ($isSafeOrEmpty) {
                 continue;
             }
 
@@ -116,7 +120,9 @@ readonly class MenuImporter
      */
     private static function isStringKeyed(array $data): bool
     {
-        return array_all(array_keys($data), static fn (mixed $key): bool => is_string($key));
+        $keys = array_keys($data);
+
+        return array_all($keys, static fn (mixed $key): bool => is_string($key));
 
     }
 }

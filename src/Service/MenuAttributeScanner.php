@@ -31,7 +31,8 @@ readonly class MenuAttributeScanner
             }
 
             $reflection = new ReflectionClass($class);
-            if (!$reflection->hasMethod($method)) {
+            $hasMethod = $reflection->hasMethod($method);
+            if (!$hasMethod) {
                 continue;
             }
 

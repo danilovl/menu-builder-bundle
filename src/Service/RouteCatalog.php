@@ -59,7 +59,8 @@ class RouteCatalog
 
             return str_contains($haystack, $needle);
         };
+        $filtered = array_filter($items, $matcher);
 
-        return array_values(array_filter($items, $matcher));
+        return array_values($filtered);
     }
 }

@@ -43,7 +43,8 @@ readonly class MenuImportCommand
         }
 
         $payload = json_decode($content, true);
-        if (!is_array($payload) || !self::hasStringKeys($payload)) {
+        $isInvalidPayload = !is_array($payload) || !self::hasStringKeys($payload);
+        if ($isInvalidPayload) {
             $io->error('JSON payload must decode to an object/array.');
 
             return Command::FAILURE;
@@ -71,7 +72,9 @@ readonly class MenuImportCommand
      */
     private static function hasStringKeys(array $data): bool
     {
-        return array_all(array_keys($data), static fn (mixed $key): bool => is_string($key));
+        $keys = array_keys($data);
+
+        return array_all($keys, static fn (mixed $key): bool => is_string($key));
 
     }
 }
