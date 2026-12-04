@@ -52,6 +52,7 @@ readonly class MenuSyncCommand
             }
 
             $rows[] = [$attribute->menu, $attribute->label, $entry['route'], $dryRun ? 'would create' : 'create'];
+
             if ($dryRun) {
                 continue;
             }

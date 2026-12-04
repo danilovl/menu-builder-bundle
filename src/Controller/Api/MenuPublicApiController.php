@@ -41,6 +41,7 @@ readonly class MenuPublicApiController
 
         $previewLocaleRaw = $request->query->get('previewLocale');
         $previewLocale = null;
+
         if (is_string($previewLocaleRaw) && $previewLocaleRaw !== '') {
             $previewLocale = $previewLocaleRaw;
         }

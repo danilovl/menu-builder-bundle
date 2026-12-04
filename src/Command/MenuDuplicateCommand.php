@@ -41,6 +41,7 @@ readonly class MenuDuplicateCommand
 
             return Command::FAILURE;
         }
+
         if (in_array($target, $existing, true)) {
             $message = sprintf('Target menu "%s" already exists.', $target);
             $io->error($message);

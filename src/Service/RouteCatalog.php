@@ -55,7 +55,8 @@ class RouteCatalog
         }
 
         $matcher = static function (RouteInfo $info) use ($needle): bool {
-            $haystack = mb_strtolower($info->name . ' ' . $info->path);
+            $routeText = $info->name . ' ' . $info->path;
+            $haystack = mb_strtolower($routeText);
 
             return str_contains($haystack, $needle);
         };

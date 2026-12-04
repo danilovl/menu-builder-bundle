@@ -6,7 +6,10 @@ use Danilovl\MenuBuilderBundle\Security\MenuItemVoter;
 use InvalidArgumentException;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
 use Symfony\Component\Config\FileLocator;
-use Symfony\Component\DependencyInjection\{ContainerBuilder, Definition};
+use Symfony\Component\DependencyInjection\{
+    ContainerBuilder,
+    Definition
+};
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 
@@ -36,7 +39,8 @@ class MenuBuilderExtension extends Extension
         $configDef->setPublic(false);
         $container->setDefinition(MenuBuilderConfig::class, $configDef);
 
-        $fileLocator = new FileLocator(__DIR__ . '/../Resources/config');
+        $configDirectory = __DIR__ . '/../Resources/config';
+        $fileLocator = new FileLocator($configDirectory);
         $loader = new YamlFileLoader($container, $fileLocator);
         $loader->load('services.yaml');
         $isSecurityBundleEnabled = self::isSecurityBundleEnabled($container);

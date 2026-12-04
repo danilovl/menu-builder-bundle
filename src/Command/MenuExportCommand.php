@@ -43,7 +43,9 @@ readonly class MenuExportCommand
         $payload = $this->exporter->export($name);
         $json = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if ($json === false) {
-            throw new RuntimeException('Failed to encode menu payload to JSON: ' . json_last_error_msg());
+            $message = 'Failed to encode menu payload to JSON: ' . json_last_error_msg();
+
+            throw new RuntimeException($message);
         }
 
         if ($target !== null) {

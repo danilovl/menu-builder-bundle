@@ -26,6 +26,7 @@ readonly class MenuAttributeScanner
             }
 
             [$class, $method] = explode('::', $controller, 2);
+
             if (!class_exists($class)) {
                 continue;
             }

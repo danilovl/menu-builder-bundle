@@ -239,6 +239,7 @@ final class DetachedMenuItemTest extends TestCase
             $publishedDate = new DateTimeImmutable($publishedAt);
             $item->setPublishedAt($publishedDate);
         }
+
         if ($unpublishedAt !== null) {
             $unpublishedDate = new DateTimeImmutable($unpublishedAt);
             $item->setUnpublishedAt($unpublishedDate);

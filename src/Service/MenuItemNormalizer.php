@@ -67,6 +67,7 @@ readonly class MenuItemNormalizer
 
         $uri = $item->getUri();
         $translations = $item->getTranslations();
+
         if ($sanitizeUris) {
             $uri = self::sanitizeUri($uri);
             $translations = self::sanitizeTranslations($translations);

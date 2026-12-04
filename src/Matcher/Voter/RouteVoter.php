@@ -40,6 +40,7 @@ class RouteVoter implements VoterInterface
         if ($itemParams === []) {
             return true;
         }
+
         if (!is_array($currentParams)) {
             return false;
         }
@@ -56,6 +57,7 @@ class RouteVoter implements VoterInterface
             if (!$stringifyScalar) {
                 return false;
             }
+
             if ($currentValue !== $itemValue) {
                 return false;
             }
@@ -74,6 +76,7 @@ class RouteVoter implements VoterInterface
 
             return true;
         }
+
         if (is_int($value) || is_float($value) || is_bool($value)) {
             $out = (string) $value;
 

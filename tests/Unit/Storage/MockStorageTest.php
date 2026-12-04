@@ -223,7 +223,8 @@ final class MockStorageTest extends TestCase
     {
         $storage = new MockStorage;
         for ($i = 0; $i < 5; $i++) {
-            $item = DetachedMenuItem::create('main', 'Match' . $i);
+            $label = 'Match' . $i;
+            $item = DetachedMenuItem::create('main', $label);
             $storage->save($item);
         }
 

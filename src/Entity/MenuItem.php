@@ -368,7 +368,9 @@ class MenuItem implements MenuItemInterface
         }
         $resolved = MenuItemVisibility::tryFrom($visibility);
         if ($resolved === null) {
-            throw new InvalidArgumentException('Invalid visibility: ' . $visibility);
+            $message = 'Invalid visibility: ' . $visibility;
+
+            throw new InvalidArgumentException($message);
         }
         $this->visibility = $resolved;
 
@@ -384,7 +386,9 @@ class MenuItem implements MenuItemInterface
     {
         $resolved = MenuItemType::tryFrom($type);
         if ($resolved === null) {
-            throw new InvalidArgumentException('Invalid type: ' . $type);
+            $message = 'Invalid type: ' . $type;
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->type = $resolved;
@@ -487,12 +491,15 @@ class MenuItem implements MenuItemInterface
                 continue;
             }
             $entry = [];
+
             if (isset($data['label']) && $data['label'] !== '') {
                 $entry['label'] = $data['label'];
             }
+
             if (isset($data['uri']) && $data['uri'] !== '') {
                 $entry['uri'] = $data['uri'];
             }
+
             if ($entry !== []) {
                 $clean[$locale] = $entry;
             }
@@ -541,6 +548,7 @@ class MenuItem implements MenuItemInterface
         if ($currentRoute === null || $currentRoute === '') {
             return false;
         }
+
         if ($this->route === $currentRoute) {
             return true;
         }
@@ -580,7 +588,9 @@ class MenuItem implements MenuItemInterface
     public function setParent(?MenuItemInterface $parent): self
     {
         if ($parent !== null && !$parent instanceof self) {
-            throw new InvalidArgumentException('Parent must be an instance of ' . self::class);
+            $message = 'Parent must be an instance of ' . self::class;
+
+            throw new InvalidArgumentException($message);
         }
         $this->parent = $parent;
 
@@ -602,7 +612,9 @@ class MenuItem implements MenuItemInterface
     public function addChild(MenuItemInterface $child): self
     {
         if (!$child instanceof self) {
-            throw new InvalidArgumentException('Child must be an instance of ' . self::class);
+            $message = 'Child must be an instance of ' . self::class;
+
+            throw new InvalidArgumentException($message);
         }
         $contains = $this->children->contains($child);
         if ($contains) {
@@ -636,6 +648,7 @@ class MenuItem implements MenuItemInterface
         if (!$removed) {
             return $this;
         }
+
         if ($child->getParent() === $this) {
             $child->setParent(null);
         }

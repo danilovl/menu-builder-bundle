@@ -54,6 +54,7 @@ class RoleCatalog
             if (is_string($parent)) {
                 $roles[] = $parent;
             }
+
             if (!is_array($children)) {
                 continue;
             }

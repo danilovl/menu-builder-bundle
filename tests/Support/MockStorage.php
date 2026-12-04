@@ -28,6 +28,7 @@ final class MockStorage implements StorageInterface
     {
         $tree = $this->trees[$menuName] ?? [];
         $tree = $this->sortByPosition($tree);
+
         if (!$onlyActive) {
             return $tree;
         }
@@ -321,6 +322,7 @@ final class MockStorage implements StorageInterface
     public function getMaxPosition(string $menuName, int|string|null $parentId): int
     {
         $tree = $this->trees[$menuName] ?? [];
+
         if ($parentId === null) {
             $list = $tree;
         } else {

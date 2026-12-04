@@ -30,14 +30,19 @@ class MenuItemVoter extends Voter
         return $attribute === MenuItemAttribute::SEE && $subject instanceof MenuItemInterface;
     }
 
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
-    {
+    protected function voteOnAttribute(
+        string $attribute,
+        mixed $subject,
+        TokenInterface $token,
+        ?Vote $vote = null
+    ): bool {
         $isAuthenticated = $this->security->getUser() !== null;
         $visibility = $subject->getVisibility();
 
         if ($visibility === MenuItemVisibility::AUTHENTICATED->value && !$isAuthenticated) {
             return false;
         }
+
         if ($visibility === MenuItemVisibility::ANONYMOUS->value && $isAuthenticated) {
             return false;
         }
@@ -54,6 +59,7 @@ class MenuItemVoter extends Voter
             if ($user === null) {
                 return false;
             }
+
             if (!in_array($user->getUserIdentifier(), $allowed, true)) {
                 return false;
             }

@@ -202,6 +202,7 @@ class MenuItemRepository extends ServiceEntityRepository
         if ($a === null && $b === null) {
             return true;
         }
+
         if ($a === null || $b === null) {
             return false;
         }

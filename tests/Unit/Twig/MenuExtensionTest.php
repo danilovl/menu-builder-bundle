@@ -101,6 +101,7 @@ final class MenuExtensionTest extends TestCase
     private function makeExtension(?Throwable $generatorException = null): MenuExtension
     {
         $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+
         if ($generatorException !== null) {
             $urlGenerator->method('generate')->willThrowException($generatorException);
         } else {

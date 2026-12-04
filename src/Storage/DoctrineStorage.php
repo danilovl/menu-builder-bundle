@@ -38,6 +38,7 @@ class DoctrineStorage implements StorageInterface
         if (!$item instanceof MenuItem) {
             return null;
         }
+
         if ($item->getDeletedAt() !== null) {
             return null;
         }
@@ -56,7 +57,9 @@ class DoctrineStorage implements StorageInterface
     public function save(MenuItemInterface $item): void
     {
         if (!$item instanceof MenuItem) {
-            throw new InvalidArgumentException('DoctrineStorage expects ' . MenuItem::class);
+            $message = 'DoctrineStorage expects ' . MenuItem::class;
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->em->persist($item);
@@ -185,10 +188,15 @@ class DoctrineStorage implements StorageInterface
     public function move(MenuItemInterface $item, ?MenuItemInterface $newParent, int $newPosition): void
     {
         if (!$item instanceof MenuItem) {
-            throw new InvalidArgumentException('DoctrineStorage expects ' . MenuItem::class);
+            $message = 'DoctrineStorage expects ' . MenuItem::class;
+
+            throw new InvalidArgumentException($message);
         }
+
         if ($newParent !== null && !$newParent instanceof MenuItem) {
-            throw new InvalidArgumentException('Parent must be ' . MenuItem::class);
+            $message = 'Parent must be ' . MenuItem::class;
+
+            throw new InvalidArgumentException($message);
         }
 
         $cursor = $newParent;

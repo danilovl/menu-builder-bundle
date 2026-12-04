@@ -319,7 +319,9 @@ class DetachedMenuItem implements MenuItemInterface
 
         $resolved = MenuItemVisibility::tryFrom($visibility);
         if ($resolved === null) {
-            throw new InvalidArgumentException('Invalid visibility: ' . $visibility);
+            $message = 'Invalid visibility: ' . $visibility;
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->visibility = $resolved;
@@ -347,12 +349,15 @@ class DetachedMenuItem implements MenuItemInterface
             }
 
             $entry = [];
+
             if (isset($data['label']) && $data['label'] !== '') {
                 $entry['label'] = $data['label'];
             }
+
             if (isset($data['uri']) && $data['uri'] !== '') {
                 $entry['uri'] = $data['uri'];
             }
+
             if ($entry !== []) {
                 $clean[$locale] = $entry;
             }
@@ -391,6 +396,7 @@ class DetachedMenuItem implements MenuItemInterface
             if ($value === '') {
                 continue;
             }
+
             if (in_array($value, $clean, true)) {
                 continue;
             }
@@ -408,6 +414,7 @@ class DetachedMenuItem implements MenuItemInterface
         if ($currentRoute === null || $currentRoute === '') {
             return false;
         }
+
         if ($this->route === $currentRoute) {
             return true;
         }
@@ -424,7 +431,9 @@ class DetachedMenuItem implements MenuItemInterface
     {
         $resolved = MenuItemType::tryFrom($type);
         if ($resolved === null) {
-            throw new InvalidArgumentException('Invalid type: ' . $type);
+            $message = 'Invalid type: ' . $type;
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->type = $resolved;
@@ -540,7 +549,9 @@ class DetachedMenuItem implements MenuItemInterface
     public function setParent(?MenuItemInterface $parent): self
     {
         if ($parent !== null && !$parent instanceof self) {
-            throw new InvalidArgumentException('Parent must be ' . self::class);
+            $message = 'Parent must be ' . self::class;
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->parent = $parent;
@@ -559,7 +570,9 @@ class DetachedMenuItem implements MenuItemInterface
     public function addChild(MenuItemInterface $child): self
     {
         if (!$child instanceof self) {
-            throw new InvalidArgumentException('Child must be ' . self::class);
+            $message = 'Child must be ' . self::class;
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->children[] = $child;
@@ -721,6 +734,7 @@ class DetachedMenuItem implements MenuItemInterface
 
             throw new InvalidArgumentException($message);
         }
+
         if (is_string($value) && $value === '') {
             $message = sprintf('"%s" must be a non-empty string', $key);
 
@@ -754,6 +768,7 @@ class DetachedMenuItem implements MenuItemInterface
         if ($value === null) {
             return null;
         }
+
         if (!is_string($value)) {
             $message = sprintf('"%s" must be a string or null', $key);
 
@@ -772,6 +787,7 @@ class DetachedMenuItem implements MenuItemInterface
         if ($value === null) {
             return $default;
         }
+
         if (!is_int($value)) {
             $message = sprintf('"%s" must be an int', $key);
 
@@ -790,6 +806,7 @@ class DetachedMenuItem implements MenuItemInterface
         if ($value === null) {
             return $default;
         }
+
         if (!is_bool($value)) {
             $message = sprintf('"%s" must be a bool', $key);
 
@@ -865,12 +882,15 @@ class DetachedMenuItem implements MenuItemInterface
                 continue;
             }
             $node = [];
+
             if (isset($entry['label']) && is_string($entry['label']) && $entry['label'] !== '') {
                 $node['label'] = $entry['label'];
             }
+
             if (isset($entry['uri']) && is_string($entry['uri']) && $entry['uri'] !== '') {
                 $node['uri'] = $entry['uri'];
             }
+
             if ($node !== []) {
                 $clean[$locale] = $node;
             }

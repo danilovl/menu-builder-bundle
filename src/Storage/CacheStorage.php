@@ -31,6 +31,7 @@ class CacheStorage implements StorageInterface
     {
         $tree = $this->loadTree($menuName);
         $tree = $this->sortByPosition($tree);
+
         if (!$onlyActive) {
             return $tree;
         }
@@ -194,7 +195,9 @@ class CacheStorage implements StorageInterface
         } else {
             $parentInTree = $this->findInTree($tree, (string) $parent->getId());
             if ($parentInTree === null) {
-                throw new DomainException('Parent not found in tree: ' . (string) $parent->getId());
+                $message = 'Parent not found in tree: ' . (string) $parent->getId();
+
+                throw new DomainException($message);
             }
 
             $parentInTree->addChild($item);
@@ -226,7 +229,8 @@ class CacheStorage implements StorageInterface
 
     public function deleteMenu(string $name): void
     {
-        $this->cache->delete($this->key(self::KEY_TREE_PREFIX . $name));
+        $treeKey = self::KEY_TREE_PREFIX . $name;
+        $this->cache->delete($this->key($treeKey));
 
         $names = $this->loadNames();
         $filtered = array_filter($names, static function (string $value) use ($name): bool {
@@ -257,7 +261,8 @@ class CacheStorage implements StorageInterface
         $merged = array_merge($existingNew, $tree);
 
         $this->saveTree($newName, $merged);
-        $this->cache->delete($this->key(self::KEY_TREE_PREFIX . $oldName));
+        $oldTreeKey = self::KEY_TREE_PREFIX . $oldName;
+        $this->cache->delete($this->key($oldTreeKey));
 
         $this->renameInNamesList($oldName, $newName);
         $this->remapIndex($oldName, $newName);
@@ -347,6 +352,7 @@ class CacheStorage implements StorageInterface
         if (!$item instanceof DetachedMenuItem) {
             throw new DomainException('CacheStorage only handles DetachedMenuItem.');
         }
+
         if ($newParent !== null && !$newParent instanceof DetachedMenuItem) {
             throw new DomainException('CacheStorage only handles DetachedMenuItem parents.');
         }
@@ -391,6 +397,7 @@ class CacheStorage implements StorageInterface
     public function getMaxPosition(string $menuName, int|string|null $parentId): int
     {
         $tree = $this->loadTree($menuName);
+
         if ($parentId === null) {
             $list = $tree;
         } else {
@@ -411,6 +418,7 @@ class CacheStorage implements StorageInterface
     public function renumber(string $menuName, ?MenuItemInterface $parent): void
     {
         $tree = $this->loadTree($menuName);
+
         if ($parent === null) {
             $list = $tree;
         } else {
@@ -554,7 +562,8 @@ class CacheStorage implements StorageInterface
      */
     private function loadTree(string $menuName): array
     {
-        $raw = $this->readCache(self::KEY_TREE_PREFIX . $menuName);
+        $treeKey = self::KEY_TREE_PREFIX . $menuName;
+        $raw = $this->readCache($treeKey);
         if (!is_array($raw)) {
             return [];
         }
@@ -606,7 +615,8 @@ class CacheStorage implements StorageInterface
      */
     private function saveTree(string $menuName, array $tree): void
     {
-        $key = $this->key(self::KEY_TREE_PREFIX . $menuName);
+        $treeKey = self::KEY_TREE_PREFIX . $menuName;
+        $key = $this->key($treeKey);
         $this->cache->delete($key);
         $ttl = $this->ttl();
         $this->cache->get($key, static function (ItemInterface $item) use ($tree, $ttl): array {

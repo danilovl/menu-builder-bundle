@@ -6,5 +6,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 readonly class RenameMenuRequest
 {
-    public function __construct(#[Assert\NotBlank] #[Assert\Length(max: 100)] public string $name) {}
+    public function __construct(
+        #[Assert\NotBlank]
+        #[Assert\Length(max: 100)]
+        public string $name
+    ) {}
 }

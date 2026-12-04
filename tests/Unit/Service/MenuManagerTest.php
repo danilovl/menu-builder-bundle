@@ -30,11 +30,12 @@ final class MenuManagerTest extends TestCase
     {
         [$manager] = $this->makeManager();
 
-        $item = $manager->create([
+        $data = [
             'menuName' => 'main',
             'label' => 'Home',
             'uri' => '/',
-        ]);
+        ];
+        $item = $manager->create($data);
         $this->assertNotNull($item->getId());
         $this->assertSame('Home', $item->getLabel());
 
@@ -48,12 +49,13 @@ final class MenuManagerTest extends TestCase
         [$manager] = $this->makeManager();
 
         $root = $manager->create(['menuName' => 'main', 'label' => 'Root', 'uri' => '/']);
-        $child = $manager->create([
+        $childData = [
             'menuName' => 'main',
             'label' => 'Sub',
             'uri' => '/sub',
             'parentId' => $root->getId(),
-        ]);
+        ];
+        $child = $manager->create($childData);
         $id = $child->getParent()?->getId();
 
         $this->assertSame($root->getId(), $id);

@@ -90,6 +90,7 @@ readonly class MenuManager
 
                 throw new MenuItemNotFoundException($message);
             }
+
             if ($parent->getMenuName() !== $menuName) {
                 $message = sprintf(
                     'Parent "%s" belongs to menu "%s", but child is being created in "%s".',
@@ -378,9 +379,11 @@ readonly class MenuManager
         if ($newName === '') {
             throw new DomainException('Menu name cannot be empty.');
         }
+
         if (mb_strlen($newName) > 100) {
             throw new DomainException('Menu name cannot exceed 100 characters.');
         }
+
         if ($oldName === $newName) {
             return;
         }
@@ -391,6 +394,7 @@ readonly class MenuManager
 
             throw new MenuItemNotFoundException($message);
         }
+
         if (in_array($newName, $existing, true)) {
             $message = sprintf('Menu "%s" already exists.', $newName);
 
@@ -416,69 +420,91 @@ readonly class MenuManager
         if (isset($data['label']) && is_string($data['label'])) {
             $item->setLabel($data['label']);
         }
+
         if (array_key_exists('uri', $data)) {
             $item->setUri(self::nullableString($data['uri']));
         }
+
         if (array_key_exists('route', $data)) {
             $item->setRoute(self::nullableString($data['route']));
         }
+
         if (isset($data['routeParams']) && is_array($data['routeParams'])) {
             $item->setRouteParams(self::stringKeyed($data['routeParams']));
         }
+
         if (array_key_exists('icon', $data)) {
             $item->setIcon(self::nullableString($data['icon']));
         }
+
         if (array_key_exists('iconImage', $data)) {
             $item->setIconImage(self::nullableString($data['iconImage']));
         }
+
         if (isset($data['attributes']) && is_array($data['attributes'])) {
             $item->setAttributes(self::stringKeyed($data['attributes']));
         }
+
         if (isset($data['position']) && (is_int($data['position']) || is_string($data['position']))) {
             $item->setPosition((int) $data['position']);
         }
+
         if (isset($data['active'])) {
             $item->setActive((bool) $data['active']);
         }
+
         if (isset($data['isDisplayed'])) {
             $item->setIsDisplayed((bool) $data['isDisplayed']);
         }
+
         if (isset($data['requiredRoles']) && is_array($data['requiredRoles'])) {
             $item->setRequiredRoles(self::stringList($data['requiredRoles']));
         }
+
         if (isset($data['allowedUsers']) && is_array($data['allowedUsers'])) {
             $item->setAllowedUsers(self::stringList($data['allowedUsers']));
         }
+
         if (array_key_exists('target', $data)) {
             $item->setTarget(self::nullableString($data['target']));
         }
+
         if (isset($data['visibility']) && is_string($data['visibility'])) {
             $item->setVisibility($data['visibility']);
         }
+
         if (isset($data['translations']) && is_array($data['translations'])) {
             $item->setTranslations(self::translationsArray($data['translations']));
         }
+
         if (isset($data['dependentActiveRoutes']) && is_array($data['dependentActiveRoutes'])) {
             $item->setDependentActiveRoutes(self::stringList($data['dependentActiveRoutes']));
         }
+
         if (isset($data['labelTranslated'])) {
             $item->setLabelTranslated((bool) $data['labelTranslated']);
         }
+
         if (array_key_exists('translationDomain', $data)) {
             $item->setTranslationDomain(self::nullableString($data['translationDomain']));
         }
+
         if (isset($data['type']) && is_string($data['type'])) {
             $item->setType($data['type']);
         }
+
         if (isset($data['column']) && (is_int($data['column']) || is_string($data['column']))) {
             $item->setColumn((int) $data['column']);
         }
+
         if (isset($data['cssClasses']) && is_array($data['cssClasses'])) {
             $item->setCssClasses(self::stringList($data['cssClasses']));
         }
+
         if (array_key_exists('publishedAt', $data)) {
             $item->setPublishedAt($this->parseDate($data['publishedAt']));
         }
+
         if (array_key_exists('unpublishedAt', $data)) {
             $item->setUnpublishedAt($this->parseDate($data['unpublishedAt']));
         }
@@ -533,12 +559,15 @@ readonly class MenuManager
                 continue;
             }
             $node = [];
+
             if (isset($entry['label']) && is_string($entry['label']) && $entry['label'] !== '') {
                 $node['label'] = $entry['label'];
             }
+
             if (isset($entry['uri']) && is_string($entry['uri']) && $entry['uri'] !== '') {
                 $node['uri'] = $entry['uri'];
             }
+
             if ($node !== []) {
                 $clean[$locale] = $node;
             }

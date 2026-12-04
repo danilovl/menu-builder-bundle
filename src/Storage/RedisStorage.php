@@ -22,7 +22,8 @@ class RedisStorage implements StorageInterface
      */
     public function getTree(string $menuName, bool $onlyActive = true): array
     {
-        $raw = $this->redis->get($this->key('tree:' . $menuName));
+        $treeKey = 'tree:' . $menuName;
+        $raw = $this->redis->get($this->key($treeKey));
         if (!is_string($raw) || $raw === '') {
             return [];
         }
@@ -130,7 +131,9 @@ class RedisStorage implements StorageInterface
     public function save(MenuItemInterface $item): void
     {
         if (!$item instanceof DetachedMenuItem) {
-            throw new DomainException('RedisStorage only handles ' . DetachedMenuItem::class);
+            $message = 'RedisStorage only handles ' . DetachedMenuItem::class;
+
+            throw new DomainException($message);
         }
 
         $menuName = $item->getMenuName();
@@ -144,7 +147,9 @@ class RedisStorage implements StorageInterface
             $parentId = (string) $parent->getId();
             $parentInTree = $this->findInTree($tree, $parentId);
             if ($parentInTree === null) {
-                throw new DomainException('Parent not found in tree: ' . $parentId);
+                $message = 'Parent not found in tree: ' . $parentId;
+
+                throw new DomainException($message);
             }
 
             $parentInTree->addChild($item);
@@ -158,7 +163,9 @@ class RedisStorage implements StorageInterface
     public function delete(MenuItemInterface $item): void
     {
         if (!$item instanceof DetachedMenuItem) {
-            throw new DomainException('RedisStorage only handles ' . DetachedMenuItem::class);
+            $message = 'RedisStorage only handles ' . DetachedMenuItem::class;
+
+            throw new DomainException($message);
         }
 
         $menuName = $item->getMenuName();
@@ -176,7 +183,8 @@ class RedisStorage implements StorageInterface
 
     public function deleteMenu(string $name): void
     {
-        $this->redis->del($this->key('tree:' . $name));
+        $treeKey = 'tree:' . $name;
+        $this->redis->del($this->key($treeKey));
         $this->redis->sRem($this->key('names'), $name);
 
         $indexKey = $this->key('index');
@@ -205,7 +213,8 @@ class RedisStorage implements StorageInterface
         $merged = array_merge($existingNew, $tree);
 
         $this->persistTree($newName, $merged);
-        $this->redis->del($this->key('tree:' . $oldName));
+        $oldTreeKey = 'tree:' . $oldName;
+        $this->redis->del($this->key($oldTreeKey));
 
         $this->redis->sRem($this->key('names'), $oldName);
         $this->redis->sAdd($this->key('names'), $newName);
@@ -263,6 +272,7 @@ class RedisStorage implements StorageInterface
             if (!$node instanceof DetachedMenuItem) {
                 continue;
             }
+
             if (count($matches) >= $limit) {
                 return;
             }
@@ -308,7 +318,9 @@ class RedisStorage implements StorageInterface
     public function move(MenuItemInterface $item, ?MenuItemInterface $newParent, int $newPosition): void
     {
         if (!$item instanceof DetachedMenuItem) {
-            throw new DomainException('RedisStorage expects ' . DetachedMenuItem::class);
+            $message = 'RedisStorage expects ' . DetachedMenuItem::class;
+
+            throw new DomainException($message);
         }
 
         $menuName = $item->getMenuName();
@@ -351,6 +363,7 @@ class RedisStorage implements StorageInterface
     public function getMaxPosition(string $menuName, int|string|null $parentId): int
     {
         $tree = $this->getTree($menuName, false);
+
         if ($parentId === null) {
             $list = $tree;
         } else {
@@ -371,6 +384,7 @@ class RedisStorage implements StorageInterface
     public function renumber(string $menuName, ?MenuItemInterface $parent): void
     {
         $tree = $this->getTree($menuName, false);
+
         if ($parent === null) {
             $list = &$tree;
         } else {
@@ -506,7 +520,8 @@ class RedisStorage implements StorageInterface
             return $node->toArray();
         }, $detached);
 
-        $key = $this->key('tree:' . $menuName);
+        $treeKey = 'tree:' . $menuName;
+        $key = $this->key($treeKey);
         $json = json_encode($data, JSON_THROW_ON_ERROR);
         $this->redis->set($key, $json);
 
@@ -551,6 +566,7 @@ class RedisStorage implements StorageInterface
             if (!$node instanceof DetachedMenuItem) {
                 continue;
             }
+
             if ((string) $node->getId() === (string) $id) {
                 continue;
             }

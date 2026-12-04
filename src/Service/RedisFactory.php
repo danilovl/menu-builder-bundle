@@ -18,7 +18,9 @@ class RedisFactory
 
         $parts = parse_url($dsn);
         if (!is_array($parts) || !isset($parts['host'])) {
-            throw new InvalidArgumentException('Invalid Redis DSN: ' . $dsn);
+            $message = 'Invalid Redis DSN: ' . $dsn;
+
+            throw new InvalidArgumentException($message);
         }
 
         $port = (int) ($parts['port'] ?? 6_379);

@@ -139,10 +139,11 @@ final class MenuItemNormalizerTest extends TestCase
     {
         $parent = DetachedMenuItem::create('main', 'Parent');
         $parent->setUri('javascript:alert(1)');
-        $parent->setTranslations([
+        $translations = [
             'cs' => ['label' => 'Rodic', 'uri' => 'data:text/html,x'],
             'en' => ['uri' => '/en']
-        ]);
+        ];
+        $parent->setTranslations($translations);
 
         $child = DetachedMenuItem::create('main', 'Child');
         $child->setUri("vb\nscript:msgbox(1)");

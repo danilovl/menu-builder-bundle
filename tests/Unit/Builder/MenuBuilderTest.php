@@ -46,6 +46,7 @@ final class MenuBuilderTest extends TestCase
             if ($attribute !== MenuItemAttribute::SEE) {
                 return false;
             }
+
             if (!$subject instanceof MenuItemInterface) {
                 return false;
             }

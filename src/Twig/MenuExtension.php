@@ -120,6 +120,7 @@ class MenuExtension extends AbstractExtension
     public function label(MenuItemInterface $item, ?string $locale = null): string
     {
         $raw = $locale !== null ? $item->getLabelForLocale($locale) : $item->getLabel();
+
         if (!$item->isLabelTranslated() || $this->translator === null) {
             return $raw;
         }

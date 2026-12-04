@@ -68,6 +68,7 @@ final class MenuBuilderExtensionTest extends TestCase
     private function load(?array $bundles): ContainerBuilder
     {
         $container = new ContainerBuilder;
+
         if ($bundles !== null) {
             $container->setParameter('kernel.bundles', $bundles);
         }
