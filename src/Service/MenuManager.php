@@ -19,7 +19,7 @@ use Danilovl\MenuBuilderBundle\Model\{
 use Danilovl\MenuBuilderBundle\Exception\MenuItemNotFoundException;
 use Danilovl\MenuBuilderBundle\Security\UriSafety;
 use Danilovl\MenuBuilderBundle\Storage\StorageInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Exception;
 
