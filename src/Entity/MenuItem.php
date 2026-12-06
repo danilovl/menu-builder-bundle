@@ -3,12 +3,12 @@
 namespace Danilovl\MenuBuilderBundle\Entity;
 
 use DateTimeImmutable;
+use SortDirection;
 use InvalidArgumentException;
 use Danilovl\MenuBuilderBundle\Repository\MenuItemRepository;
 use Doctrine\Common\Collections\{
     ArrayCollection,
-    Collection,
-    Order
+    Collection
 };
 use Danilovl\MenuBuilderBundle\Model\{
     MenuItemInterface,
@@ -124,7 +124,7 @@ class MenuItem implements MenuItemInterface
 
     /** @var Collection<int, self> */
     #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent', cascade: ['persist', 'remove'])]
-    #[ORM\OrderBy(['position' => Order::Ascending->value])]
+    #[ORM\OrderBy(['position' => SortDirection::Ascending])]
     private Collection $children;
 
     #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE)]

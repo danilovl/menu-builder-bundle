@@ -4,7 +4,7 @@ namespace Danilovl\MenuBuilderBundle\Repository;
 
 use Danilovl\MenuBuilderBundle\Entity\MenuItem;
 use Danilovl\MenuBuilderBundle\Model\MenuItemInterface;
-use Doctrine\Common\Collections\Order;
+use SortDirection;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -28,7 +28,7 @@ class MenuItemRepository extends ServiceEntityRepository
             ->andWhere('i.parent IS NULL')
             ->andWhere('i.deletedAt IS NULL')
             ->setParameter('name', $menuName)
-            ->orderBy('i.position', Order::Ascending->value);
+            ->orderBy('i.position', SortDirection::Ascending);
 
         if ($onlyActive) {
             $qb->andWhere('i.active = true')
@@ -50,7 +50,7 @@ class MenuItemRepository extends ServiceEntityRepository
             ->where('i.menuName = :name')
             ->andWhere('i.deletedAt IS NULL')
             ->setParameter('name', $menuName)
-            ->orderBy('i.position', Order::Ascending->value);
+            ->orderBy('i.position', SortDirection::Ascending);
 
         if ($onlyActive) {
             $qb->andWhere('i.active = true')
@@ -70,7 +70,7 @@ class MenuItemRepository extends ServiceEntityRepository
             ->where('i.menuName = :name')
             ->andWhere('i.deletedAt IS NOT NULL')
             ->setParameter('name', $menuName)
-            ->orderBy('i.deletedAt', Order::Descending->value)
+            ->orderBy('i.deletedAt', SortDirection::Descending)
             ->getQuery()
             ->getResult();
 
@@ -88,8 +88,8 @@ class MenuItemRepository extends ServiceEntityRepository
             ->where('i.deletedAt IS NULL')
             ->andWhere('LOWER(i.label) LIKE LOWER(:term) OR LOWER(i.uri) LIKE LOWER(:term) OR LOWER(i.route) LIKE LOWER(:term)')
             ->setParameter('term', $like)
-            ->orderBy('i.menuName', Order::Ascending->value)
-            ->addOrderBy('i.position', Order::Ascending->value)
+            ->orderBy('i.menuName', SortDirection::Ascending)
+            ->addOrderBy('i.position', SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
@@ -138,7 +138,7 @@ class MenuItemRepository extends ServiceEntityRepository
             ->where('i.menuName = :name')
             ->andWhere('i.deletedAt IS NULL')
             ->setParameter('name', $menuName)
-            ->orderBy('i.position', Order::Ascending->value);
+            ->orderBy('i.position', SortDirection::Ascending);
 
         if ($parent === null) {
             $qb->andWhere('i.parent IS NULL');
